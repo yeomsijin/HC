@@ -117,7 +117,7 @@ def main():
             "pdf.fonttype": 42,
         }
     )
-    records = panel("symmetry", [1.0, 0.03], "Fig4_geometry_symmetry")
+    records = panel("symmetry", [1.0, 100.0], "Fig4_geometry_symmetry")
     records += panel("fast", [1.0, 4.0], "Fig4_geometry_fast_slow")
     assert len({r["physical_sample"] for r in records}) == 1
     return records
