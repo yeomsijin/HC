@@ -1,6 +1,6 @@
 {
   "title": "Homological Causality in Dynamical Systems",
-  "snapshot_date": "2026-10-26",
+  "snapshot_date": "2026-12-21",
   "pce": {
     "repository": "https://github.com/yeomsijin/PCE",
     "commit": "c8e1ce36fa531500437b664036ac395fa09b6cb8",
@@ -18,12 +18,14 @@
     }
   },
   "paper_experiments": {
-    "stationary_records": 273,
+    "stationary_records": 480,
     "embedding_displayed_cells": 360,
     "embedding_seed_evaluations": 1080,
     "switching_recordings": 6,
     "switching_windows": 576,
-    "figures": 6
+    "figures": 6,
+    "symmetry_records": 300,
+    "symmetry_embedding_seed_evaluations": 360
   },
   "reference_sha256": {
     "reference/fig2_diagrams.npz": "4569654826a850c0a8bfeb21019bf6d3d11e926e2746627ea151b57888773be7",
@@ -32,22 +34,23 @@
     "reference/fig2_point_clouds.npz": "66fc494aa374f4d957c38cd3f69ff26b46621f03099a2fe553a665f5c5387442",
     "reference/fig3_coupling.csv": "ef0d00e75210e0a649e102df1267bfff19bea7d7a104cac6471bdf014bc8d29a",
     "reference/fig3_fast_slow.csv": "db21ee0884c06b919cdb9f7f69446196e76b16e56fa278c2ce7e7da80922706a",
-    "reference/fig3_symmetry.csv": "393eed911d08201469bc7c4f81335a0be7ffe78b4e0698046f928190a19d8886",
-    "reference/fig4_geometry.npz": "e9d852f55c7135e29c4d4a6857f4d3b379b732dfbf2cf47096ecee7e84bdb873",
-    "reference/fig5_mean_scores.csv": "13b81db30f3081f4edddae1ac0ffd29a4bdda7d619fd9fbd226ef3bdffb3cdb0",
-    "reference/fig5_scores.csv": "4eafcce73e7b86dcf08afad0f3b71620d0ff98f4b789324a73863d33267e4ee7",
+    "reference/fig3_symmetry.csv": "e5b17ca0f671bb79a962c3e38b279820b6e7c51d389e22b87f912c937d6ec374",
+    "reference/fig4_geometry.npz": "5f50ee958428d779253ebb088fc5afc3a164e87c2dad6a595d5b93f40b009a41",
+    "reference/fig5_mean_scores.csv": "0f9b1e9115e86b77e81ff7ff7f44ad4bbb89368360f552da4accb133471d277d",
+    "reference/fig5_scores.csv": "d275174f7487dc8a25618fa4a03c20fdfb1b38671721e454cf6492503840db15",
     "reference/fig5_window.csv": "869b0e204459b077e557e131fff9e779064052fa9d7ee7581025b4fa4c67b569",
     "reference/fig6_cycles.json": "f846c2ce9ddaa03901438ac89485370997393a5e86c04878c3ff319815541d69",
     "reference/fig6_snapshots.npz": "6226e6d21bb2d1e5a016d3a587f3de700b7eee6d0ddf868e052d0a01391724ae",
     "reference/fig6_windows.csv": "a18fb7f3bd5fb8ebeb386209c9b907a1da724d366576d4e1d27f1d6e5d0b8118",
-    "configs/paper.json": "25776c5ab9402a0a20fff92c96b0f4f4593e99afc4c43e5401148c621f242164",
+    "configs/paper.json": "3dcf78d06278e6c82c1089df2e331ecdeb4834ff776f5a41eb4d50db786a1774",
     "configs/two_loops.json": "907b457af5d0746b1db28c631e317fe0fa30921f0f2b9b61107177e8fe4383f6",
     "tests/reference.npz": "6ed1efde81f3ab17501951dc6586b2157a41b545e48e240a9d3d593b120bcad8",
-    "tests/test_reproduction.py": "c382e08f570824f2b1691c25d01913d1a65b5ae0d1377d6c0f6780f8e9ca1945"
+    "tests/test_reproduction.py": "c382e08f570824f2b1691c25d01913d1a65b5ae0d1377d6c0f6780f8e9ca1945",
+    "tests/test_symmetry.py": "bb3b459ebcb936df49b8bbf648ef1ce522eab3c3355e26c9f6d26d1037ef9fea"
   },
   "validation": {
     "python": "3.9.18",
-    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "platform": "macOS-27.3-arm64-arm-64bit",
     "packages": {
       "numpy": "2.0.2",
       "scipy": "1.13.1",
@@ -57,23 +60,84 @@
       "matplotlib": "3.9.4",
       "pce-research": "0.1.0"
     },
-    "stationary_state_bitwise_equal_shape": [
-      32768,
-      9
-    ],
-    "stationary_full_record_and_all512_query_scores_match": true,
-    "switching_state_bitwise_equal_shape": [
-      57344,
-      6
-    ],
-    "whole_record_switching_kde_cdf_bitwise_equal": true,
-    "switching_first128_query_scores_and_expansion_match": true,
-    "all_six_snapshot_clouds_and_H0_H1_diagrams_match": true,
-    "two_loop_clouds_and_diagrams_bitwise_equal": true,
     "regression_input_cases": 7,
-    "unit_tests_passed": 5,
+    "unit_tests_passed": 8,
     "all_six_figures_built_and_visually_checked": true,
     "full_parameter_sweeps_rerun_for_release": false,
-    "embedding_m3_tau1_full512_query_scores_match": true
+    "stationary_spot_checks_a_seed": [
+      [
+        1,
+        321023
+      ],
+      [
+        3,
+        321025
+      ],
+      [
+        9,
+        321024
+      ],
+      [
+        30,
+        321023
+      ],
+      [
+        100,
+        321023
+      ]
+    ],
+    "embedding_spot_checks_m_tau_seed": [
+      [
+        3,
+        1,
+        321023
+      ],
+      [
+        6,
+        4,
+        321025
+      ],
+      [
+        12,
+        12,
+        321024
+      ]
+    ],
+    "max_absolute_score_error": 1.1102230246251565e-16,
+    "geometry_clouds_checked_a": [
+      1,
+      100
+    ],
+    "manuscript_symmetry_panels_match_at_144_or_higher_dpi": true,
+    "mean_scores_checked_against_three_seeds": true
+  },
+  "observation_symmetry": {
+    "observation": "Y=y3+y1/a",
+    "a_values": "integers 1 to 100 inclusive",
+    "g": 24,
+    "q": 1,
+    "seeds": [
+      321023,
+      321024,
+      321025
+    ],
+    "geometry_a": [
+      1,
+      100
+    ],
+    "embedding_a": 100,
+    "embedding_dimensions": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "previous_direct_coefficient_commit": "4468f6b5c490bb132b9c92c9306f6c9941f13ff3"
   }
 }

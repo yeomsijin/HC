@@ -32,7 +32,7 @@ def save(fig, name):
 def combined(data):
     settings = [
         ("g", "a", r"Coupling strength $g$"),
-        ("a", "b", r"Symmetry-breaking coefficient $a$"),
+        ("a", "b", r"Observation symmetry parameter $a$"),
         ("q", "c", r"Speed asymmetry parameter $q$"),
     ]
     for index, (df, (parameter, panel, xlabel)) in enumerate(
@@ -42,6 +42,10 @@ def combined(data):
         fig.subplots_adjust(left=0.16, right=0.97, top=0.90, bottom=0.32)
         means = df.groupby(parameter)[KEYS].agg(lambda x: np.mean(x.to_numpy(float)))
         means.to_csv(PAPER / f"figure_{parameter}_means.csv")
+        # Keep all data points on the line and space the symbols across the panel.
+        markers = None
+        if panel == "b" and len(means) > 31:
+            markers = np.rint(np.linspace(0, len(means) - 1, 31)).astype(int)
         for j, key in enumerate(KEYS):
             ax.plot(
                 means.index,
@@ -50,6 +54,7 @@ def combined(data):
                 ls=LINESTYLES[j],
                 lw=[0.95, 0.9, 0.9, 0.8][j],
                 marker=MARKERS[j],
+                markevery=markers,
                 ms=MARKER_SIZES[j],
                 markerfacecolor="white" if j in [1, 3] else COLORS[j],
                 markeredgecolor=COLORS[j],
@@ -66,7 +71,7 @@ def combined(data):
         for spine in ["left", "bottom"]:
             ax.spines[spine].set_color("#383633")
         ax.tick_params(direction="out", length=2.3, width=0.5, pad=2, labelsize=6.5)
-        ax.set_xticks([[2, 10, 20, 30], [0, 0.5, 1.0], [1, 2, 3, 4]][index])
+        ax.set_xticks([[2, 10, 20, 30], [1, 30, 60, 100], [1, 2, 3, 4]][index])
         if index == 1:
             ax.set_ylabel("Directional score", fontsize=7, labelpad=6)
         handles, labels = ax.get_legend_handles_labels()

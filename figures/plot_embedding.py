@@ -60,15 +60,17 @@ def main():
             )
             finite = matrix[np.isfinite(matrix)]
             assert np.all(np.abs(finite) <= 1 + 1e-12)
-            ax.imshow(
+            ax.pcolormesh(
+                np.arange(0.5, 13),
+                np.arange(2.5, 13),
                 np.ma.masked_invalid(matrix),
-                origin="lower",
-                interpolation="nearest",
-                extent=[0.5, 12.5, 2.5, 12.5],
-                aspect="auto",
+                shading="flat",
                 cmap=CMAP,
                 vmin=-1,
                 vmax=1,
+                edgecolors="face",
+                linewidth=0.1,
+                rasterized=False,
             )
             if case == "fast_slow" and key in ["h0", "h1"]:
                 m_curve = np.linspace(3, 12, 600)

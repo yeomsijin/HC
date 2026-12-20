@@ -16,6 +16,13 @@ def initial_state(seed):
     return state
 
 
+def observations_from_state(state, a):
+    """Observe the response with a symmetry-breaking term of size 1/a."""
+    if not np.isfinite(a) or a < 1:
+        raise ValueError("Observation symmetry requires a finite a >= 1")
+    return np.column_stack([state[:, 0], state[:, 5] + (1.0 / a) * state[:, 3]])
+
+
 def stationary_record(root, seed, g, q, a):
     cfg = configuration()["stationary"]
     folder = Path(root) / "recordings" / f"g{g:g}_q{q:g}_s{seed}"
@@ -32,10 +39,10 @@ def stationary_record(root, seed, g, q, a):
             post.copy(), np.tile([q, g], (cfg["samples"] + 1, 1)), h=cfg["step"]
         )
         save_arrays(state_path, state=state, initial=initial, post_burn_initial=post)
-    data_path = folder / f"observations_a{a:.17g}.npz"
+    data_path = folder / f"observations_inverse_a{a:.17g}.npz"
     if not data_path.exists():
         state = np.load(state_path)["state"]
-        observations = np.column_stack([state[:, 0], state[:, 5] + a * state[:, 3]])
+        observations = observations_from_state(state, a)
         save_arrays(
             data_path, observations=observations, quantiles=kde_quantile(observations)
         )
@@ -109,7 +116,7 @@ def embedding(root, case=None, seed=None, limit=None):
         quantiles = stationary_record(root, s, **definitions["cases"][c])
         arrays_anchors = np.array(definitions["physical_sample"]) - (m - 1) * tau
         scores = score_record(
-            root / "embedding" / c / f"s{s}_m{m}_t{tau}",
+            root / "embedding" / c / f"a{definitions['cases'][c]['a']:g}_s{s}_m{m}_t{tau}",
             quantiles,
             m=m,
             tau=tau,
@@ -154,7 +161,7 @@ def switching_record(root, seed):
         middle = integrate_switch(first[-1], q, 0.0, g, block, step=step)
         last = integrate_switch(middle[-1], q, g, 0.0, block + cfg["suffix"], step=step)
         state = np.concatenate([first, middle, last])
-        observations = np.column_stack([state[:, 0], state[:, 5] + state[:, 3]])
+        observations = observations_from_state(state, cfg["a"])
         save_arrays(
             path,
             state=state,
