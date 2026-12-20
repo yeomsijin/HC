@@ -15,7 +15,7 @@ def geometry_data(source, case, value):
     if reference.exists():
         index = {
             ("symmetry", 1.0): 0,
-            ("symmetry", 0.03): 1,
+            ("symmetry", 100.0): 1,
             ("fast", 1.0): 2,
             ("fast", 4.0): 3,
         }[(case, value)]
