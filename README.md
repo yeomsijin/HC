@@ -53,6 +53,20 @@ python -m hc figures --figure 3 4 5 6 --assets-only
 | 5 | Embedding grid and window-size comparison | `fig5_*.csv` |
 | 6 | Coupling-direction reversals and snapshots | `fig6_*` |
 
+## Observation symmetry in version 0.2.0
+
+Figure 3(b) uses 100 integer values of `a` and three seeds per value. Both HC
+means are positive throughout. On this grid the mean CCM score is negative from
+`a=3` onward and the mean TC score from `a=9` onward. At `a=100`, both HC means
+are positive and the TC and CCM means are negative for all 120 embeddings in
+Figure 5(a). The figure uses common interior sample indices across embeddings,
+so its evaluation times differ from the stationary sweep.
+
+[The October snapshot](https://github.com/yeomsijin/HC/tree/4468f6b5c490bb132b9c92c9306f6c9941f13ff3)
+used a direct coefficient of `y1`. The current coefficient is `1/a`. Use a fresh
+output directory for new runs. The original numerical regression fixtures
+remain in `tests/reference.npz` to check that the estimators have not changed.
+
 ## Recalculate the experiments
 
 ```sh
@@ -86,13 +100,18 @@ The complete configuration is in `configs/paper.json`.
 
 - Stationary recordings: 32,768 observations, sampling interval 0.02, RK4 step
   0.002, transient 240, seeds 321023–321025. Observations are `X=x1` and
-  `Y=y3+a*y1`. The coupling is outside the reciprocal response clock.
+  `Y=y3+y1/a`, with `a >= 1`. The two responses related by the Lorenz reflection
+  differ by `2*abs(y1)/a` before KDE-CDF preprocessing. As `a` increases, the
+  observation approaches the reflection-invariant coordinate `y3`. The coupling
+  is outside the reciprocal response clock.
 - Figure 3: `m=6`, `tau=4`, `k=40`, 512 evaluation times. Coupling uses
-  `g=2,...,30`; symmetry uses `a=j/30`, `j=0,...,30`; speed asymmetry uses
+  `g=2,...,30`; symmetry uses `a=1,2,...,100`; speed asymmetry uses
   `q=1,...,4` in steps of 0.1. Fixed controls are `(q,a)=(1,1)`, `(g,q)=(24,1)`
   and `(g,a)=(2,1)`, respectively.
+- Figure 4: the symmetry comparison uses `a=1` and `a=100` at `(g,q)=(24,1)`,
+  seed 321023 and evaluation index 256. The fast–slow comparison is unchanged.
 - Figure 5: all `m=3,...,12`, `tau=1,...,12`, `k=40`. The three cases use
-  `(g,q,a)=(24,1,1)`, `(24,1,0.03)` and `(2,4,1)`. All embeddings share 512
+  `(g,q,a)=(24,1,1)`, `(24,1,100)` and `(2,4,1)`. All embeddings share 512
   interior physical sample indices, referring to the last delay coordinate.
 - Figure 6: `g=2`, `q=2`, `a=1`, RK4 step 0.001, six seeds 481025–481030.
   Continuous forward/reverse/forward phases last 327.68 time units each. Centered
